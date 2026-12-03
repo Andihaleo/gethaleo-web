@@ -8,6 +8,8 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var mqMobile = window.matchMedia('(max-width: 960px)');
+  var isMobile = function () { return mqMobile.matches; };
 
   /* ---------- scroll dispatcher ---------- */
   var onScroll = [];
@@ -64,8 +66,14 @@
       var r = sec.getBoundingClientRect();
       var vh = window.innerHeight;
       if (r.bottom < 0 || r.top > vh) return;
-      var total = r.height - vh;
-      var p = clamp((vh * 0.55 - r.top) / (total + vh * 0.25), 0, 1);
+      var p;
+      if (isMobile()) {
+        var tr = st.getBoundingClientRect();
+        p = clamp((vh * 0.82 - tr.top) / (vh * 0.5), 0, 1);
+      } else {
+        var total = r.height - vh;
+        p = clamp((vh * 0.55 - r.top) / (total + vh * 0.25), 0, 1);
+      }
       var count = p * words.length * 1.08;
       for (var i = 0; i < words.length; i++) {
         var o = 0.14 + 0.86 * clamp(count - i, 0, 1);
@@ -238,12 +246,14 @@
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
         var h = hookFor(active);
-        if (!h) return;
-        if (visible && h.start) h.start(); else if (!visible && h.stop) h.stop();
-      }).observe(feat);
+        if (h) { if (visible && h.start) h.start(); else if (!visible && h.stop) h.stop(); }
+        if (isMobile()) { if (visible) autoplay(); else pause(); }
+      }, { threshold: 0.35 }).observe(feat.querySelector('.features-visual'));
     }
 
+    /* desktop: the scroll position picks the feature */
     onScroll.push(function () {
+      if (isMobile()) return;
       var r = feat.getBoundingClientRect();
       var total = r.height - window.innerHeight;
       if (total <= 0) return;
@@ -253,14 +263,66 @@
       bars.forEach(function (b, k) { b.style.setProperty('--p', clamp(f - k, 0, 1).toFixed(3)); });
     });
 
+    /* phone: stories — swipe, tap or wait */
+    var DUR = 7000, tStart = 0, playRaf = 0, elapsed = 0;
+    function paintBars(frac) {
+      bars.forEach(function (b, k) { b.style.setProperty('--p', k < active ? 1 : k > active ? 0 : frac.toFixed(3)); });
+    }
+    function tick(now) {
+      playRaf = 0;
+      if (!isMobile() || !visible || document.hidden) return;
+      if (!tStart) tStart = now - elapsed;
+      elapsed = now - tStart;
+      var frac = clamp(elapsed / DUR, 0, 1);
+      paintBars(frac);
+      if (frac >= 1) { go(active + 1); return; }
+      playRaf = requestAnimationFrame(tick);
+    }
+    function autoplay() { if (!playRaf && !reduce) { tStart = 0; playRaf = requestAnimationFrame(tick); } }
+    function pause() { if (playRaf) cancelAnimationFrame(playRaf); playRaf = 0; }
+    var countEl = $('.feat-count', feat);
+    function go(i) {
+      var n = items.length;
+      setActive(((i % n) + n) % n);
+      if (countEl) countEl.textContent = (active + 1) + ' / ' + n;
+      elapsed = 0; tStart = 0; paintBars(0);
+      pause(); if (visible) autoplay();
+    }
+
+    var grid = $('.features-grid', feat);
+    var sx = 0, sy = 0, down = false, swiped = false;
+    grid.addEventListener('pointerdown', function (e) { if (!isMobile()) return; down = true; swiped = false; sx = e.clientX; sy = e.clientY; });
+    grid.addEventListener('pointerup', function (e) {
+      if (!isMobile() || !down) return;
+      down = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = true; go(active + (dx < 0 ? 1 : -1)); }
+    });
+    grid.addEventListener('pointercancel', function () { down = false; });
+    var phone = $('.phone', feat);
+    phone.addEventListener('click', function (e) {
+      if (!isMobile() || swiped) return;
+      var r = phone.getBoundingClientRect();
+      go(active + (e.clientX < r.left + r.width * 0.33 ? -1 : 1));
+    });
+    $$('.feat-nav button', feat).forEach(function (b) {
+      b.addEventListener('click', function () { go(active + (b.classList.contains('prev') ? -1 : 1)); });
+    });
+
     items.forEach(function (el, k) {
       el.querySelector('.feature-head').addEventListener('click', function () {
+        if (isMobile()) return;
         var r = feat.getBoundingClientRect();
         var total = r.height - window.innerHeight;
         var y = window.scrollY + r.top + total * ((k + 0.3) / items.length);
         window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
       });
     });
+
+    function onMode() { if (isMobile()) { go(active < 0 ? 0 : active); } else { pause(); requestScroll(); } }
+    if (mqMobile.addEventListener) mqMobile.addEventListener('change', onMode); else if (mqMobile.addListener) mqMobile.addListener(onMode);
+    document.addEventListener('visibilitychange', function () { if (isMobile() && !document.hidden && visible) autoplay(); });
+    if (isMobile()) go(0);
   })();
 
   /* ---------- hero: night city ---------- */

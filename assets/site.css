@@ -169,7 +169,7 @@ a { color: inherit; }
 
 /* ---------- Statement (word-by-word) ---------- */
 .statement { position: relative; padding: 22vh 0; }
-.js .statement { height: 230vh; padding: 0; }
+.js .statement { height: 180vh; padding: 0; }
 .js .statement-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
 .statement-text {
   font-weight: 300; font-size: clamp(30px, 4.3vw, 66px); line-height: 1.12;
@@ -181,8 +181,9 @@ a { color: inherit; }
 
 /* ---------- Features (sticky phone) ---------- */
 .features-intro { display: none; }
+#privatsphaere { overflow: hidden; } /* the outer orbit is wider than a phone screen */
 .features { position: relative; }
-.js .features { height: 520vh; }
+.js .features { height: 420vh; }
 .features-sticky { padding: 14vh 0; }
 .js .features-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 0; }
 .features-grid {
@@ -191,6 +192,15 @@ a { color: inherit; }
 }
 .features-copy .h2 { margin-bottom: 40px; }
 .progress { display: none; }
+.feat-nav { display: none; align-items: center; gap: 10px; padding-left: 34px; }
+.feat-nav button {
+  appearance: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgba(244,241,255,0.07); border: 1px solid rgba(244,241,255,0.14); color: var(--ink);
+}
+.feat-nav button:active { transform: scale(0.94); }
+.feat-nav svg { width: 15px; height: 15px; }
+.feat-nav .prev svg { transform: rotate(180deg); }
+.feat-count { font-size: 13px; color: var(--faint); margin-left: 6px; font-variant-numeric: tabular-nums; }
 .feature-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .feature { border-bottom: 1px solid var(--line); }
 .feature-head {
@@ -536,27 +546,29 @@ details[open] .plus { transform: rotate(45deg); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .features-intro { display: block; padding: 18vh 0 4vh; }
-  .features-intro .h2 { max-width: 13ch; }
-  .js .features-sticky { align-items: stretch; }
-  .js .features-grid {
-    grid-template-columns: 1fr; gap: 16px; height: 100%; width: 100%;
-    padding-top: 74px; padding-bottom: 22px; align-content: start;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
+  /* Handy: kein Festhalten beim Scrollen — Satz scrollt normal, Funktionen = wischbare Stories */
+  .js .statement { height: auto; padding: 16vh 0 12vh; }
+  .js .statement-sticky { position: static; height: auto; display: block; }
+  .features-intro { display: block; padding-top: 10vh; padding-bottom: 28px; }
+  .features-intro .h2 { max-width: 14ch; }
+  .js .features { height: auto; }
+  .js .features-sticky { position: static; height: auto; display: block; overflow: hidden; overflow: clip visible; padding: 0 0 12vh; }
+  .js .features-grid { grid-template-columns: 1fr; gap: 20px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
   .js .features-copy { display: contents; }
   .js .features-copy > .label, .js .features-copy > .h2 { display: none; }
   .js .progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; order: 1; }
   .progress i { display: block; height: 3px; border-radius: 3px; background: rgba(244,241,255,0.14); position: relative; overflow: hidden; }
   .progress i::after { content: ""; position: absolute; inset: 0; background: var(--violet); transform-origin: left; transform: scaleX(var(--p, 0)); }
-  .js .features-visual { order: 2; min-height: 0; align-items: center; }
-  .js .features-visual .phone { height: min(52vh, 500px); height: min(52svh, 500px); }
-  .js .feature-list { order: 3; border: 0; min-height: 148px; }
-  .js .feature { display: none; border: 0; }
-  .js .feature.is-active { display: block; animation: fadeUp 0.5s var(--ease); }
+  .js .features-visual { order: 2; align-items: center; }
+  .js .features-visual .phone { height: min(60vh, 540px); height: min(60svh, 540px); cursor: pointer; }
+  /* all five texts share one cell, so the block is always as tall as the longest — nothing below jumps */
+  .js .feature-list { order: 3; border: 0; display: grid; }
+  .js .feature { grid-area: 1 / 1; border: 0; visibility: hidden; }
+  .js .feature.is-active { visibility: visible; animation: fadeUp 0.5s var(--ease); }
   .js .feature-head { grid-template-columns: 34px 1fr; padding: 4px 0 6px; cursor: default; }
   .js .feature-body { padding: 0 0 0 34px; font-size: 15.5px; }
-  .js .feature .feature-body-wrap { grid-template-rows: 1fr; }
+  .js .feature:not(.is-active) .feature-body-wrap { grid-template-rows: 1fr; }
+  .js .feat-nav { display: flex; order: 4; }
   .no-js .features-visual { display: none; }
   .features-grid { grid-template-columns: 1fr; }
   .privacy-grid, .faq-grid { grid-template-columns: 1fr; }
