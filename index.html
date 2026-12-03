@@ -1,26 +1,368 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Haleo</title>
-<meta name="theme-color" content="#0B0F1E" />
-<style>
-  html,body { margin:0; min-height:100%; background:#0B0F1E; color:#EAEAF5;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-  .wrap { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; }
-  img { width:96px; height:96px; border-radius:22px; margin-bottom:20px; }
-  h1 { margin:0 0 8px; font-size:26px; font-weight:800; }
-  p { margin:0; color:#9AA3BB; font-size:16px; }
-  a { color:#A78BFA; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haleo – Fühl dich sicher.</title>
+<meta name="description" content="Haleo bringt dich nachts über belebte, beleuchtete Straßen nach Hause – und deine Freundinnen gehen live mit, bis du angekommen bist. Bald für iPhone.">
+<link rel="canonical" href="https://gethaleo.com/">
+<meta name="theme-color" content="#050309">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Haleo">
+<meta property="og:url" content="https://gethaleo.com/">
+<meta property="og:title" content="Haleo – Fühl dich sicher.">
+<meta property="og:description" content="Sicher nach Hause – über belebte Straßen, mit deinen Freundinnen live an deiner Seite.">
+<meta property="og:image" content="https://gethaleo.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/outfit-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
-  <div class="wrap">
-    <img src="/icon.png" alt="Haleo" />
-    <h1>Haleo</h1>
-    <p>Sicher nach Hause. Bald verfügbar.</p>
-    <p style="margin-top:18px;font-size:14px"><a href="mailto:contact@gethaleo.com">contact@gethaleo.com</a></p>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<!-- Gemeinsame Bausteine für die Handy-Bildschirme -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="lampGlow">
+      <stop offset="0" stop-color="#FFD9A3" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FFB870" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+    <symbol id="cityMap" viewBox="0 0 300 650"></symbol>
+    <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.8l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-6h-5.6v6H5A1.5 1.5 0 0 1 3.5 19z" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.6s-7.6-4.6-9.6-9.4C1 7.8 3.2 4.3 6.7 4.3c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.5 0 5.7 3.5 4.3 6.9-2 4.8-9.6 9.4-9.6 9.4z" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-checks" viewBox="0 0 24 24"><path d="M2 12.5l4.5 4.5L15 7.5M10 16l1 1 9-9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 7v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 19.5 6v5.6c0 4.6-3.2 8.3-7.5 9.6-4.3-1.3-7.5-5-7.5-9.6V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11.3-6.5 11.3z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.2" r="2.3" fill="currentColor"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.5l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-bat" viewBox="0 0 26 12"><rect x=".7" y=".7" width="22" height="10.6" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="13" height="7.2" rx="1.6" fill="currentColor"/><path d="M24.3 4.2v3.6c.9-.3 1.4-1 1.4-1.8s-.5-1.5-1.4-1.8z" fill="currentColor" fill-opacity=".45"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav collapsible" id="nav">
+  <a class="brand" href="/" aria-label="Haleo – zur Startseite">
+    <img src="/assets/logo-mark.png" alt="" width="28" height="28">
+    <span class="brand-word">Haleo</span>
+  </a>
+  <nav class="nav-links" aria-label="Hauptmenü">
+    <a href="#funktionen">Funktionen</a>
+    <a href="#so-gehts">So geht’s</a>
+    <a href="#fragen">Fragen</a>
+  </nav>
+  <a class="btn btn-sm btn-light" href="mailto:contact@gethaleo.com?subject=Ich%20m%C3%B6chte%20Haleo%20testen&amp;body=Hallo%20Haleo-Team%2C%0A%0Aich%20w%C3%BCrde%20Haleo%20gern%20testen.%0AMein%20iPhone%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Beta testen</a>
+</header>
+
+<main id="inhalt">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-stage" id="heroStage" aria-hidden="true">
+      <canvas class="hero-canvas" id="city"></canvas>
+      <div class="hero-chip" id="heroChip">
+        <span class="av av-l">L</span><span class="av av-m">M</span>
+        <span>Lena &amp; Mia schauen zu</span>
+        <svg class="heart"><use href="#i-heart"/></svg>
+      </div>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="wrap hero-inner">
+      <p class="eyebrow anim"><span class="live-dot" aria-hidden="true"></span>Bald für iPhone · Die Beta läuft</p>
+      <h1 class="hero-title anim" id="hero-title"><span>Fühl dich</span> <span>sicher.</span></h1>
+      <p class="hero-sub anim">Haleo bringt dich nachts über belebte, beleuchtete Straßen nach Hause – und deine Freundinnen gehen live mit, bis du angekommen bist.</p>
+      <div class="cta-row anim">
+        <a class="btn btn-light" href="mailto:contact@gethaleo.com?subject=Ich%20m%C3%B6chte%20Haleo%20testen&amp;body=Hallo%20Haleo-Team%2C%0A%0Aich%20w%C3%BCrde%20Haleo%20gern%20testen.%0AMein%20iPhone%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Beta testen <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+        <a class="btn btn-glass" href="#funktionen">So funktioniert’s <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div>
+    </div>
+    <div class="wrap hero-foot-wrap">
+      <div class="hero-foot">
+        <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Für Deutschland gemacht</span>
+        <span><svg aria-hidden="true"><use href="#i-shield"/></svg>Deine Daten liegen in der EU</span>
+        <span><svg aria-hidden="true"><use href="#i-euro"/></svg>Kostenlos, ohne Werbung</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Statement ===== -->
+  <section class="statement" aria-label="Worum es bei Haleo geht">
+    <div class="statement-sticky">
+      <div class="wrap">
+        <p class="statement-text" id="statementText">Du musst dich auf dem Heimweg nie allein fühlen. Haleo führt dich über <em>belebte Straßen</em> – und deine Leute sind <em>live dabei,</em> bis die Tür hinter dir ins Schloss fällt.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Funktionen ===== -->
+  <div class="features-intro wrap">
+    <p class="label">Was Haleo für dich tut</p>
+    <h2 class="h2">Fünf Dinge, die dich sicher nach Hause bringen.</h2>
   </div>
+  <section class="features" id="funktionen" aria-labelledby="feat-title">
+    <div class="features-sticky">
+      <div class="wrap features-grid">
+        <div class="features-copy">
+          <p class="label">Was Haleo für dich tut</p>
+          <h2 class="h2" id="feat-title">Fünf Dinge, die dich sicher nach Hause bringen.</h2>
+          <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <ol class="feature-list">
+            <li class="feature is-active">
+              <button type="button" class="feature-head" aria-expanded="true"><span class="num">01</span><span class="feature-title">Der belebte Weg</span></button>
+              <div class="feature-body-wrap"><div><p class="feature-body">Haleo führt dich über belebte, beleuchtete Straßen – vorbei an dunklen Parks und einsamen Ecken. Nachts noch vorsichtiger als am Tag, so gut es die Kartendaten erlauben.</p></div></div>
+            </li>
+            <li class="feature">
+              <button type="button" class="feature-head" aria-expanded="false"><span class="num">02</span><span class="feature-title">Deine Leute gehen mit</span></button>
+              <div class="feature-body-wrap"><div><p class="feature-body">Deine Freundinnen sehen live deinen Weg, wann du ankommst und wie voll dein Akku ist. Unterwegs schicken sie dir Herzen – und sobald du da bist, wissen sie es.</p></div></div>
+            </li>
+            <li class="feature">
+              <button type="button" class="feature-head" aria-expanded="false"><span class="num">03</span><span class="feature-title">Der Fake-Anruf</span></button>
+              <div class="feature-body-wrap"><div><p class="feature-body">Unangenehme Situation? Ein Tipp, und dein Handy klingelt. Am anderen Ende spricht eine echte Stimme mit dir – und du hast einen Grund, zu gehen.</p></div></div>
+            </li>
+            <li class="feature">
+              <button type="button" class="feature-head" aria-expanded="false"><span class="num">04</span><span class="feature-title">Gestürzt? Haleo fragt nach</span></button>
+              <div class="feature-body-wrap"><div><p class="feature-body">Während du unterwegs bist, merkt Haleo einen Sturz oft von selbst. Antwortest du nicht, bekommen deine Notfallkontakte deinen Standort.</p></div></div>
+            </li>
+            <li class="feature">
+              <button type="button" class="feature-head" aria-expanded="false"><span class="num">05</span><span class="feature-title">Ein Tipp, alle wissen Bescheid</span></button>
+              <div class="feature-body-wrap"><div><p class="feature-body">Nach drei Sekunden bekommen deine Leute deinen Standort – und du siehst, wer ihn gesehen hat. Dazu gibt’s einen lauten Alarm.</p></div></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="features-visual" aria-hidden="true">
+          <div class="phone">
+
+            <!-- 1 · Belebter Weg -->
+            <div class="screen is-active" data-screen="route">
+              <svg class="pmap" viewBox="0 0 300 650" preserveAspectRatio="xMidYMid slice">
+                <use href="#cityMap" width="300" height="650"/>
+                <path class="short-path" d="M45 400 L80 330 C110 290 170 240 215 200 L270 140" fill="none" stroke="rgba(244,241,255,.42)" stroke-width="3" stroke-dasharray="1.5 7" stroke-linecap="round"/>
+                <path d="M45 400 H270 V140" fill="none" stroke="#A78BFA" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" opacity=".35" filter="url(#soft)" class="route-draw" pathLength="1"/>
+                <path d="M45 400 H270 V140" fill="none" stroke="#A78BFA" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" class="route-draw" pathLength="1"/>
+                <circle cx="45" cy="400" r="13" fill="#60A5FA" opacity=".2"/>
+                <circle cx="45" cy="400" r="6.5" fill="#60A5FA" stroke="#fff" stroke-width="2.2"/>
+                <circle cx="270" cy="140" r="16" fill="#DFCCFA" opacity=".16"/>
+                <circle cx="270" cy="140" r="10" fill="#DFCCFA"/>
+                <use href="#i-home" x="263.5" y="133.5" width="13" height="13" color="#241452"/>
+              </svg>
+              <div class="sb"><span>23:12</span><span class="sb-r"><svg viewBox="0 0 18 11"><use href="#i-signal"/></svg><svg viewBox="0 0 26 12"><use href="#i-bat"/></svg></span></div>
+              <div class="ui-card s1-top">
+                <span class="ui-ico"><svg><use href="#i-home"/></svg></span>
+                <span><span class="ui-t">Nach Hause</span><br><span class="ui-s">Ankunft 23:26</span></span>
+                <span class="ui-s">1,2 km</span>
+              </div>
+              <div class="s1-park"><svg><use href="#i-moon"/></svg>Park · nachts dunkel</div>
+              <div class="sheet">
+                <p class="sheet-title">Wähle deinen Weg</p>
+                <div class="rcard on"><span class="bar"></span><span><span class="ui-t">Sicherer Weg</span><br><span class="ui-s">belebt &amp; beleuchtet</span></span><span class="min">14 Min</span></div>
+                <div class="rcard off"><span class="bar"></span><span><span class="ui-t">Schnellster Weg</span><br><span class="ui-s">führt durch den Park</span></span><span class="min">11 Min</span></div>
+              </div>
+            </div>
+
+            <!-- 2 · Live -->
+            <div class="screen" data-screen="live">
+              <svg class="pmap" viewBox="0 0 300 650" preserveAspectRatio="xMidYMid slice">
+                <use href="#cityMap" width="300" height="650"/>
+                <path id="liveRoute" d="M45 400 H270 V140" fill="none" stroke="#A78BFA" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+                <path id="liveWalked" d="M45 400 H270 V140" fill="none" stroke="#EDE6FF" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+                <circle cx="270" cy="140" r="10" fill="#DFCCFA"/>
+                <use href="#i-home" x="263.5" y="133.5" width="13" height="13" color="#241452"/>
+                <g id="liveDot" transform="translate(150 400)">
+                  <circle r="18" fill="#60A5FA" opacity=".18"/>
+                  <circle r="7" fill="#60A5FA" stroke="#fff" stroke-width="2.4"/>
+                </g>
+              </svg>
+              <div class="sb"><span>23:19</span><span class="sb-r"><svg viewBox="0 0 18 11"><use href="#i-signal"/></svg><svg viewBox="0 0 26 12"><use href="#i-bat"/></svg></span></div>
+              <div class="ui-card s2-pill"><span class="av av-l">L</span><span class="av av-m">M</span>Lena &amp; Mia schauen zu<span class="dot"></span></div>
+              <div class="hearts"><svg><use href="#i-heart"/></svg><svg><use href="#i-heart"/></svg><svg><use href="#i-heart"/></svg></div>
+              <div class="ui-card s2-bottom">
+                <div class="s2-row">
+                  <div><div class="s2-big">Noch 6 Min</div><div class="ui-s">Ankunft 23:25 · Lena hat dir ein Herz geschickt</div></div>
+                  <div class="s2-bat"><svg viewBox="0 0 26 12"><use href="#i-bat"/></svg>64 %</div>
+                </div>
+                <div class="s2-prog"><i></i></div>
+              </div>
+            </div>
+
+            <!-- 3 · Fake-Anruf -->
+            <div class="screen s3" data-screen="call">
+              <div class="sb"><span>23:40</span><span class="sb-r"><svg viewBox="0 0 18 11"><use href="#i-signal"/></svg><svg viewBox="0 0 26 12"><use href="#i-bat"/></svg></span></div>
+              <div class="s3-name"><b>George</b><span>mobil</span></div>
+              <div class="s3-av">G</div>
+              <div class="s3-actions">
+                <div class="s3-btn no"><i><svg><use href="#i-phone"/></svg></i>Ablehnen</div>
+                <div class="s3-btn yes"><i><svg><use href="#i-phone"/></svg></i>Annehmen</div>
+              </div>
+            </div>
+
+            <!-- 4 · Sturz -->
+            <div class="screen" data-screen="fall">
+              <svg class="pmap" viewBox="0 0 300 650" preserveAspectRatio="xMidYMid slice">
+                <use href="#cityMap" width="300" height="650"/>
+                <path d="M45 400 H270 V140" fill="none" stroke="#A78BFA" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" opacity=".6"/>
+                <circle cx="190" cy="400" r="7" fill="#60A5FA" stroke="#fff" stroke-width="2.4"/>
+              </svg>
+              <div class="s4-scrim"></div>
+              <div class="sb"><span>23:21</span><span class="sb-r"><svg viewBox="0 0 18 11"><use href="#i-signal"/></svg><svg viewBox="0 0 26 12"><use href="#i-bat"/></svg></span></div>
+              <div class="ui-card s4-card">
+                <div class="s4-ico"><svg><use href="#i-alert"/></svg></div>
+                <p class="s4-title">Alles okay?</p>
+                <p class="s4-text">Haleo hat einen möglichen Sturz bemerkt.</p>
+                <div class="s4-ring">
+                  <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44" fill="none" stroke-width="6"/><circle class="prog" cx="50" cy="50" r="44" fill="none" stroke-width="6" stroke-linecap="round" pathLength="1"/></svg>
+                  <div class="s4-num"><b id="fallNum">30</b><span>Sekunden</span></div>
+                </div>
+                <span class="ui-btn">Mir geht’s gut</span>
+                <p class="s4-note">Ohne Antwort bekommen deine Notfallkontakte deinen Standort.</p>
+              </div>
+            </div>
+
+            <!-- 5 · SOS -->
+            <div class="screen s5" data-screen="sos">
+              <div class="sb"><span>23:52</span><span class="sb-r"><svg viewBox="0 0 18 11"><use href="#i-signal"/></svg><svg viewBox="0 0 26 12"><use href="#i-bat"/></svg></span></div>
+              <p class="s5-label" id="sosLabel">Alarm an deine Leute</p>
+              <div class="s5-btn">
+                <svg class="ring" viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="47" fill="none" stroke-width="2.5"/><circle class="prog" cx="50" cy="50" r="47" fill="none" stroke-width="2.5" stroke-linecap="round" pathLength="1"/></svg>
+                <div class="s5-core" id="sosCore"><div><b>3</b><span>SOS</span></div></div>
+              </div>
+              <div class="ui-card s5-list">
+                <div class="s5-row" data-seen="1"><span class="av av-l">L</span><span class="nm">Lena</span><span class="st"><svg><use href="#i-checks"/></svg><em>Zugestellt</em></span></div>
+                <div class="s5-row" data-seen="1"><span class="av av-m">M</span><span class="nm">Mia</span><span class="st"><svg><use href="#i-checks"/></svg><em>Zugestellt</em></span></div>
+                <div class="s5-row"><span class="av" style="background:#C4B5FD">M</span><span class="nm">Mama</span><span class="st"><svg><use href="#i-checks"/></svg><em>Zugestellt</em></span></div>
+              </div>
+              <div class="s5-112">Im Notfall immer 112</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== So geht's ===== -->
+  <section class="section" id="so-gehts" aria-labelledby="steps-title">
+    <div class="wrap">
+      <p class="label" data-reveal>So geht’s</p>
+      <h2 class="h2" id="steps-title" data-reveal>In drei Schritten startklar.</h2>
+      <ol class="steps-grid">
+        <li data-reveal><span class="step-num">01</span><h3>Hol deine Leute dazu</h3><p>Schick deinen Einladungslink per WhatsApp oder zeig deinen QR-Code. Ein Tipp, und ihr seid verbunden.</p></li>
+        <li data-reveal data-reveal-d="1"><span class="step-num">02</span><h3>Sag, wo du hinwillst</h3><p>Haleo zeigt dir den belebten Weg. Und wenn du es eilig hast, auch den schnellsten – du entscheidest.</p></li>
+        <li data-reveal data-reveal-d="2"><span class="step-num">03</span><h3>Geh los</h3><p>Wähle, wer zuschaut. Deine Leute sehen dich live bis zur Haustür und bekommen Bescheid, sobald du angekommen bist.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Privatsphäre ===== -->
+  <section class="section" id="privatsphaere" aria-labelledby="priv-title">
+    <div class="wrap privacy-grid">
+      <div class="halo-visual" aria-hidden="true" data-reveal>
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="orbit o1"></span><span class="orbit o2"></span>
+        <img src="/assets/logo-mark.png" alt="" width="256" height="256">
+      </div>
+      <div>
+        <p class="label" data-reveal>Privatsphäre</p>
+        <h2 class="h2" id="priv-title" data-reveal>Deine Daten bleiben deine.</h2>
+        <ul class="facts">
+          <li data-reveal><strong>Nur, wenn du unterwegs bist</strong><span>Haleo teilt deinen Standort nur während eines Wegs oder eines Alarms.</span></li>
+          <li data-reveal><strong>Nur mit deinen Leuten</strong><span>Du wählst für jeden Weg neu, wer zuschauen darf.</span></li>
+          <li data-reveal><strong>Server in der EU</strong><span>Dein Konto und deine Wege liegen auf Servern in Irland.</span></li>
+          <li data-reveal><strong>Kein Verkauf, keine Werbung</strong><span>Wir verkaufen keine Daten und zeigen keine Werbung.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Notruf-Hinweis ===== -->
+  <section class="note" aria-label="Wichtiger Hinweis">
+    <div class="wrap note-inner">
+      <span class="note-badge" aria-hidden="true">112</span>
+      <div>
+        <p class="note-big">Haleo ersetzt keinen Notruf.</p>
+        <p class="note-small">In akuter Gefahr wähle immer 112. Haleo hilft dir, deine Leute zu erreichen – die Polizei ruft die App nicht.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Fragen ===== -->
+  <section class="section" id="fragen" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="label" data-reveal>Fragen</p>
+        <h2 class="h2" id="faq-title" data-reveal>Gut zu wissen.</h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        <details>
+          <summary>Was kostet Haleo?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Nichts. Haleo ist kostenlos – ohne Werbung und ohne dass wir Daten verkaufen.</p>
+        </details>
+        <details>
+          <summary>Wann kann ich Haleo laden?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Haleo ist gerade in der Testphase und kommt bald in den App Store. Wenn du schon jetzt mittesten möchtest, schreib uns an <a href="mailto:contact@gethaleo.com">contact@gethaleo.com</a>.</p>
+        </details>
+        <details>
+          <summary>Gibt es Haleo auch für Android?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Noch nicht. Haleo startet auf dem iPhone, eine Android-Version ist in Planung.</p>
+        </details>
+        <details>
+          <summary>Ruft Haleo die Polizei?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Nein. Haleo alarmiert die Menschen, die du ausgewählt hast – deine Freundinnen und Notfallkontakte. In akuter Gefahr wählst du selbst 112.</p>
+        </details>
+        <details>
+          <summary>Brauchen meine Freundinnen die App auch?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Am schönsten ist es, wenn ihr alle Haleo habt: Dann sehen sie deinen Weg live, bekommen Bescheid, wenn du angekommen bist, und können dir Herzen schicken. Über deinen Live-Link können sie dich aber auch ohne App im Browser begleiten.</p>
+        </details>
+        <details>
+          <summary>Woher weiß Haleo, welcher Weg sicher ist?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Haleo bevorzugt beleuchtete Straßen und belebte Orte wie geöffnete Läden und meidet nachts Parks und einsame Wege. Grundlage sind offene Kartendaten – deshalb ist das eine gute Einschätzung, aber keine Garantie.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Abschluss ===== -->
+  <section class="final" aria-labelledby="final-title">
+    <div class="final-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="final-glow" aria-hidden="true"></div>
+    <div class="wrap final-inner">
+      <p class="label" data-reveal>In Gründung · München</p>
+      <h2 class="final-title" id="final-title" data-reveal>Sei von Anfang an dabei.</h2>
+      <p class="final-text" data-reveal>Haleo wird gerade in München gegründet. Die App ist in der Testphase – mit echten Testerinnen und Testern. Du willst mittesten, hast eine Idee oder möchtest uns unterstützen? Schreib uns.</p>
+      <div class="cta-row" data-reveal>
+        <a class="btn btn-light" href="mailto:contact@gethaleo.com?subject=Ich%20m%C3%B6chte%20Haleo%20testen&amp;body=Hallo%20Haleo-Team%2C%0A%0Aich%20w%C3%BCrde%20Haleo%20gern%20testen.%0AMein%20iPhone%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Beta testen <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+        <a class="btn btn-glass" href="mailto:contact@gethaleo.com">contact@gethaleo.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="/" aria-label="Haleo – zur Startseite"><img src="/assets/logo-mark.png" alt="" width="28" height="28"><span class="brand-word">Haleo</span></a>
+    <nav class="footer-links" aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+      <a href="mailto:contact@gethaleo.com">Kontakt</a>
+    </nav>
+    <p class="footer-copy">© 2026 Haleo UG (haftungsbeschränkt) i.G. · Haleo ersetzt keinen Notruf – im Notfall 112.</p>
+  </div>
+</footer>
+
+<script src="/assets/main.js" defer></script>
 </body>
 </html>
