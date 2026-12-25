@@ -26,6 +26,16 @@
   .warn { display:none; background:rgba(245,158,11,.12); border:1px solid var(--amber); color:#FFE3AE;
     border-radius:14px; padding:14px 16px; margin-bottom:20px; max-width:330px; font-size:14px; line-height:1.5; text-align:left; }
   .warn b { color:#fff; }
+  .beta { width:100%; max-width:330px; margin-top:28px; padding:18px 16px; background:var(--card);
+    border:1px solid var(--border); border-radius:16px; }
+  .beta h2 { font-size:16px; margin:0 0 6px; font-weight:800; }
+  .beta p { font-size:14px; margin:0 0 14px; max-width:none; }
+  .beta p.after { font-size:13px; margin:12px 0 0; }
+  .beta.on { border-color:var(--violet); }
+  .beta .failed { display:none; color:var(--text); }
+  .beta.on .failed { display:block; }
+  a.btn2 { display:block; color:var(--violet); border:1px solid var(--violet); text-decoration:none;
+    font-weight:700; font-size:16px; padding:13px; border-radius:14px; }
 </style>
 </head>
 <body>
@@ -40,7 +50,14 @@
     </div>
 
     <a class="btn" id="open" href="#">In Haleo öffnen</a>
-    <div class="hint" id="hint">Noch kein Haleo? Installiere zuerst die App und tippe dann noch einmal auf den Link.</div>
+    <div class="beta" id="beta">
+      <h2>Noch kein Haleo?</h2>
+      <p class="failed" id="failed" role="status"></p>
+      <p>Haleo gibt es gerade nur als Testversion fürs iPhone, noch nicht im App Store.</p>
+      <!-- Sobald es einen öffentlichen TestFlight-Link gibt: href hier ersetzen, Text „Testversion holen“. -->
+      <a class="btn2" href="mailto:contact@gethaleo.com?subject=Ich%20m%C3%B6chte%20Haleo%20testen&amp;body=Hallo%20Haleo-Team%2C%0A%0Aich%20wurde%20zu%20Haleo%20eingeladen%20und%20m%C3%B6chte%20die%20Testversion%20ausprobieren.%0AMein%20iPhone%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Testversion anfragen</a>
+      <p class="after">Nach dem Installieren tippst du einfach noch einmal auf den Einladungslink.</p>
+    </div>
   </div>
 <script>
   (function () {
@@ -50,10 +67,25 @@
     if (!/^[A-Za-z0-9]+$/.test(token)) {
       open.style.display = 'none';
       document.getElementById('intro').textContent = 'Dieser Einladungslink ist unvollständig.';
-      document.getElementById('hint').textContent = 'Bitte lass dir den Link noch einmal schicken.';
+      document.getElementById('intro').textContent += ' Bitte lass ihn dir noch einmal schicken.';
       return;
     }
     open.setAttribute('href', 'safetycompanion://joingroup?token=' + encodeURIComponent(token));
+
+    // Ohne installierte App meldet Safari nur „Adresse ungültig“. Bleibt die Seite nach dem Tippen
+    // sichtbar, erklären wir es hier; geht Haleo auf, verschwindet der Hinweis wieder.
+    var beta = document.getElementById('beta'), failed = document.getElementById('failed'), timer;
+    document.getElementById('open').addEventListener('click', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (document.hidden) return;
+        beta.className = 'beta on';
+        failed.textContent = 'Haleo hat sich nicht geöffnet? Dann ist die App auf diesem Handy wahrscheinlich noch nicht installiert.';
+      }, 1500);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { clearTimeout(timer); beta.className = 'beta'; failed.textContent = ''; }
+    });
 
     var ua = navigator.userAgent || '';
     var inApp = /(FBAN|FBAV|Instagram|Line|WebView|; wv|GSA\/)/i.test(ua) ||
