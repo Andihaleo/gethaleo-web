@@ -28,13 +28,16 @@
   .warn b { color:#fff; }
   .beta { width:100%; max-width:330px; margin-top:28px; padding:18px 16px; background:var(--card);
     border:1px solid var(--border); border-radius:16px; }
-  .beta h2 { font-size:16px; margin:0 0 6px; font-weight:800; }
+  .beta h2 { font-size:16px; margin:0 0 10px; font-weight:800; }
   .beta p { font-size:14px; margin:0 0 14px; max-width:none; }
   .beta p.after { font-size:13px; margin:12px 0 0; }
   .beta.on { border-color:var(--violet); }
   .beta .failed { display:none; color:var(--text); }
   .beta.on .failed { display:block; }
-  a.btn2 { display:block; color:var(--violet); border:1px solid var(--violet); text-decoration:none;
+  .beta .pre a { color:var(--violet); font-weight:700; white-space:nowrap; }
+  .beta[data-store] .pre { display:none; }
+  .beta[data-store] a.btn2 { display:block; }
+  a.btn2 { display:none; color:var(--violet); border:1px solid var(--violet); text-decoration:none;
     font-weight:700; font-size:16px; padding:13px; border-radius:14px; }
 </style>
 </head>
@@ -53,12 +56,13 @@
     <div class="beta" id="beta">
       <h2>Noch kein Haleo?</h2>
       <p class="failed" id="failed" role="status"></p>
-      <p>Haleo gibt es gerade nur als Testversion fürs iPhone, noch nicht im App Store.</p>
-      <!-- Sobald es einen öffentlichen TestFlight-Link gibt: href hier ersetzen, Text „Testversion holen“. -->
-      <a class="btn2" href="mailto:contact@gethaleo.com?subject=Ich%20m%C3%B6chte%20Haleo%20testen&amp;body=Hallo%20Haleo-Team%2C%0A%0Aich%20wurde%20zu%20Haleo%20eingeladen%20und%20m%C3%B6chte%20die%20Testversion%20ausprobieren.%0AMein%20iPhone%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Testversion anfragen</a>
+      <!-- Vor dem Launch: Hinweis. Danach: Knopf zum App Store. Umschalten in /assets/einladung.js -->
+      <p class="pre">Haleo kommt bald in den App Store. Bis dahin gibt es eine Testversion fürs iPhone. <a href="mailto:contact@gethaleo.com?subject=Ich%20m%C3%B6chte%20Haleo%20testen&amp;body=Hallo%20Haleo-Team%2C%0A%0Aich%20wurde%20zu%20Haleo%20eingeladen%20und%20m%C3%B6chte%20die%20Testversion%20ausprobieren.%0AMein%20iPhone%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Testversion anfragen</a></p>
+      <a class="btn2" id="store" href="#">Im App Store laden</a>
       <p class="after">Nach dem Installieren tippst du einfach noch einmal auf den Einladungslink.</p>
     </div>
   </div>
+<script src="/assets/einladung.js"></script>
 <script>
   (function () {
     // Gleiche Zeichen wie tokenFromUrl in der App (App.js).
